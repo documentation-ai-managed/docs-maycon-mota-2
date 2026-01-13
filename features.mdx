@@ -1,0 +1,136 @@
+---
+title: Core Features of Maycon Mota
+description: Explore the essential tools for managing and structuring your project documentation effectively.
+---
+
+## Overview
+
+Maycon Mota provides a comprehensive suite of tools to streamline your project documentation. You create, organize, collaborate, and export docs with ease. This guide covers the core features that power your documentation workflow.
+
+<Columns cols={2}>
+  <Card title="Document Creation" icon="edit-3" href="#document-creation">
+    Build rich documents using an intuitive editor.
+  </Card>
+  <Card title="Organization" icon="folder" href="#organization">
+    Structure content with folders and tags.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Version control and team editing.
+  </Card>
+  <Card title="Search & Export" icon="search" href="#search-export">
+    Find and share your docs efficiently.
+  </Card>
+</Columns>
+
+## Document Creation and Editing Tools
+
+Create new documents instantly from the dashboard. The WYSIWYG editor supports markdown, images, and embeds. You switch between visual and code modes seamlessly.
+
+<Steps>
+  <Step title="Create a Doc" icon="plus">
+    Click the `New Document` button.
+    
+    Enter a title like `Project Roadmap`.
+  </Step>
+  <Step title="Edit Content" icon="edit">
+    Use the toolbar for headings, lists, and code blocks.
+    
+````markdown
+## Roadmap Goals
+
+- Achieve MVP by Q2
+- Launch beta in Q3
+````
+  </Step>
+  <Step title="Preview & Publish" icon="eye">
+    Preview changes live, then hit `Publish`.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable real-time preview with `Cmd + P` (`Ctrl + P` on Windows) for faster editing.
+</Callout>
+
+## Organizing Docs with Folders and Tags
+
+Keep your documentation structured without complexity. Use folders for hierarchy and tags for cross-referencing.
+
+<Tabs>
+  <Tab title="Folders" icon="folder">
+    Nest docs like a file system.
+    
+    Example structure:
+    
+    ```
+    docs/
+    ├── api/
+    │   └── endpoints.mdx
+    └── guides/
+        └── quickstart.mdx
+    ```
+    
+    Drag and drop to reorganize.
+  </Tab>
+  <Tab title="Tags" icon="tag">
+    Apply tags like `api`, `internal`, `draft`.
+    
+    Filter views by tag for quick access.
+    
+    <Image
+      src="https://via.placeholder.com/600x300/3B82F6/white?text=Tag+Filter+View"
+      alt="Screenshot of tag filter interface"
+      width="600"
+      height="300"
+    />
+  </Tab>
+</Tabs>
+
+## Version Control and Collaboration Features
+
+Track changes automatically with built-in version history. You invite team members for real-time collaboration.
+
+<CodeGroup tabs="CLI,API">
+````bash
+# CLI: Create a versioned doc
+maycon docs create --title "API Guide" --version "v1.0"
+````
+
+````javascript
+// API: Fetch doc history
+const history = await fetch('https://api.example.com/docs/history?docId=123', {
+  headers: { Authorization: `Bearer ${YOUR_TOKEN}` }
+});
+````
+</CodeGroup>
+
+<Expandable title="Advanced Collaboration" default-open="false">
+  Resolve conflicts visually. @mention teammates in comments for notifications.
+  
+  ```
+  @team Review the API changes in v1.1.
+  ```
+</Expandable>
+
+```mermaid
+sequenceDiagram
+  User1->>+Editor: Edit doc
+  Editor->>+User2: Notify changes
+  User2->>+Editor: Comment & approve
+  Editor->>User1: Update history
+```
+
+## Search and Export Functionalities
+
+Search across all docs with full-text indexing. Export to PDF, HTML, or markdown in one click.
+
+| Feature | Description | Formats |
+|---------|-------------|---------|
+| Global Search | Instant results with highlights | N/A |
+| Export Doc | Single doc or folder export | PDF, HTML, MD |
+| Bulk Export | Archive entire project | ZIP |
+
+<Callout kind="info">
+  Use advanced search operators like `tag:api` or `folder:guides` for precise results.
+</Callout>
+
+Master these features to build a scalable documentation hub. Start by creating your first doc today.

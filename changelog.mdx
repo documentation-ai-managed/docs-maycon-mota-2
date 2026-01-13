@@ -1,0 +1,140 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Maycon Mota, including new features and bug fixes.
+---
+
+## Overview
+
+Stay up to date with the latest releases of Maycon Mota. You receive automatic updates when available, but review this changelog to understand new features, improvements, and breaking changes. Each release includes detailed notes on what changed and how it affects your documentation workflows.
+
+<Callout kind="info">
+  Enable notifications in your account settings to get email alerts for major releases.
+</Callout>
+
+## Recent Releases
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for shared documentation spaces, allowing multiple users to edit simultaneously with live cursors and conflict resolution.
+- Introduced AI-powered content summaries that generate concise overviews for long pages.
+- New version history comparison tool lets you diff changes between revisions visually.
+
+## Improvements
+
+- Enhanced search performance by `>50%` with indexed full-text queries.
+- Updated UI components with the brand color `#3B82F6` for better accessibility.
+
+## Bug Fixes
+
+- Fixed issue where embedded images failed to load in preview mode.
+- Resolved export errors for documents exceeding 10MB.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Integrated webhook support for custom automation on document updates.
+- Added template gallery with pre-built documentation structures for APIs, guides, and changelogs.
+
+## Breaking Changes
+
+- Updated API authentication to require `YOUR_API_KEY` in headers instead of query params. Migrate using the guide below.
+
+## Improvements
+
+- Reduced page load times by optimizing asset delivery.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature"]}>
+
+## Initial Release
+
+- Core documentation editor with Markdown and MDX support.
+- Project organization with spaces, folders, and permissions.
+- Export to PDF, HTML, and GitHub.
+
+</Update>
+
+## Upgrade Guide
+
+Follow these steps to upgrade your Maycon Mota instance safely.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+
+    Export all spaces:
+
+````bash
+maycon-mota export --all-spaces --output=/backup/docs
+````
+
+  </Step>
+  <Step title="Update CLI" icon="download">
+
+    <CodeGroup tabs="npm,yarn">
+````bash
+npm install -g @maycon-mota/cli@latest
+````
+````bash
+yarn global add @maycon-mota/cli@latest
+````
+    </CodeGroup>
+
+  </Step>
+  <Step title="Run Migration" icon="settings">
+
+    Apply breaking changes:
+
+````bash
+maycon-mota migrate --version=1.1.0
+````
+
+  </Step>
+</Steps>
+
+## Upcoming Features
+
+Preview what's coming next. These features enter beta soon.
+
+<Columns cols={3}>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="#">
+    Track document views, edits, and contributor activity.
+  </Card>
+  <Card title="Git Sync" icon="git-branch" href="#">
+    Two-way synchronization with GitHub repositories.
+  </Card>
+  <Card title="Custom Domains" icon="globe" href="#">
+    Host your docs on branded subdomains.
+  </Card>
+</Columns>
+
+<Expandable title="Migration Code Example for v1.1.0" default-open="false">
+
+If you use the REST API, update your authentication headers:
+
+<CodeGroup tabs="JavaScript,Python">
+````javascript
+const response = await fetch('https://api.example.com/docs', {
+  headers: {
+    'Authorization': `Bearer ${YOUR_API_KEY}`
+  }
+});
+````
+````python
+import requests
+response = requests.get('https://api.example.com/docs', headers={
+    'Authorization': f'Bearer {YOUR_API_KEY}'
+})
+````
+</CodeGroup>
+
+</Expandable>
+
+<Callout kind="tip">
+  Join the community forum at `/help-center` for release discussions and feedback.
+</Callout>

@@ -1,0 +1,162 @@
+---
+title: Integrations and Connections
+description: Connect Maycon Mota with third-party tools to enhance your documentation workflow and automation.
+---
+
+## Overview
+
+Maycon Mota supports seamless integrations with Git repositories, webhooks, and popular third-party apps like Slack and Jira. These connections automate documentation updates, sync content from your repos, and notify teams of changes. Use the dashboard at `https://dashboard.example.com/integrations` to manage all connections.
+
+<Columns cols={2}>
+  <Card title="Git Sync" icon="git-branch" href="#git-sync">
+    Automatically pull changes from GitHub or GitLab repos.
+  </Card>
+  <Card title="Webhooks" icon="zap" href="#webhooks">
+    Receive real-time events for documentation updates.
+  </Card>
+  <Card title="Slack & Jira" icon="message-circle" href="#third-party">
+    Notify teams and track issues directly.
+  </Card>
+  <Card title="Custom API" icon="code" href="#api-access">
+    Build tailored integrations via REST API.
+  </Card>
+</Columns>
+
+## Git Repository Synchronization
+
+Sync your documentation directly from Git repositories to keep content live and version-controlled.
+
+<Steps>
+  <Step title="Connect Repository" icon="git-branch">
+    Navigate to `https://dashboard.example.com/integrations/git` and authorize Maycon Mota with GitHub or GitLab.
+  </Step>
+  <Step title="Select Branch" icon="git-commit">
+    Choose the branch (e.g., `main`) and root path for your docs (e.g., `/docs`).
+  </Step>
+  <Step title="Enable Auto-Sync" icon="refresh-cw">
+    Toggle auto-sync and set polling interval to `5m`.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use a dedicated `docs/` folder in your repo to avoid syncing unrelated files.
+</Callout>
+
+## Webhook Setup for Updates
+
+Set up incoming webhooks to trigger documentation builds on external events.
+
+### Configuration Steps
+
+<Steps>
+  <Step title="Generate Webhook URL" icon="link">
+    Go to `https://dashboard.example.com/integrations/webhooks` and create a new webhook. Copy the secure URL.
+  </Step>
+  <Step title="Configure Payload" icon="settings">
+    Send POST requests with JSON payload containing `event` and `data` fields.
+  </Step>
+  <Step title="Test Connection" icon="check-circle">
+    Use the test endpoint to verify setup.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="cURL,JavaScript">
+  ```bash
+  curl -X POST https://api.example.com/v1/webhooks/YOUR_WEBHOOK_ID \\
+    -H "Content-Type: application/json" \\
+    -H "Authorization: Bearer YOUR_API_KEY" \\
+    -d '{
+      "event": "doc_updated",
+      "data": {"path": "/introduction.mdx", "content": "Updated intro"}
+    }'
+  ```
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/webhooks/YOUR_WEBHOOK_ID', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer YOUR_API_KEY'
+    },
+    body: JSON.stringify({
+      event: 'doc_updated',
+      data: { path: '/introduction.mdx', content: 'Updated intro' }
+    })
+  });
+  ```
+</CodeGroup>
+
+<ParamField path="webhook_id" param-type="string" required="true">
+  Unique webhook identifier from dashboard.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token for authentication.
+</ParamField>
+
+## Third-Party App Integrations
+
+Connect to collaboration tools for notifications and workflows.
+
+<Tabs>
+  <Tab title="Slack" icon="message-circle">
+    <Steps>
+      <Step title="Add Slack App">
+        Install the Maycon Mota app from Slack App Directory.
+      </Step>
+      <Step title="Set Channel">
+        Configure notifications for `doc_updated` events in your channel.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Jira" icon="package">
+    <Steps>
+      <Step title="OAuth Setup">
+        Authorize via `https://dashboard.example.com/integrations/jira`.
+      </Step>
+      <Step title="Link Projects">
+        Map docs updates to Jira issues automatically.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<Callout kind="info">
+  Review permissions during OAuth to limit access to necessary scopes.
+</Callout>
+
+## API Access for Custom Connections
+
+For advanced integrations, use the REST API at `https://api.example.com/v1`.
+
+<Request tabs="JavaScript,cURL">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/docs/sync', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+    body: JSON.stringify({ repo: 'user/repo', branch: 'main' })
+  });
+  ```
+  ```bash
+  curl -X POST https://api.example.com/v1/docs/sync \\
+    -H "Authorization: Bearer YOUR_API_KEY" \\
+    -d '{"repo": "user/repo", "branch": "main"}'
+  ```
+</Request>
+
+<Response tabs="200">
+  ```json
+  {
+    "status": "success",
+    "sync_id": "sync_123abc",
+    "message": "Sync initiated"
+  }
+  ```
+</Response>
+
+<ResponseField name="sync_id" field-type="string">
+  Unique ID to track sync progress.
+</ResponseField>
+
+<Expandable title="Advanced API Rate Limits" default-open="false">
+  API calls are limited to `100/min`. Use `{X-Rate-Limit-Remaining}` header to monitor.
+</Expandable>
